@@ -59,7 +59,7 @@ Source code, deployment steps and the full site list: https://github.com/turquoi
 | --- | --- |
 | Store icon, 128 × 128 | `store/icon-128.png` (the same file as `extension/icons/icon-128.png`) |
 | Screenshot 1, 1280 × 800 | `store/screenshot-1-blocked-site.png` |
-| Screenshot 2, 1280 × 800 | `store/screenshot-2-google-search.png` (taken by hand; see `store/README.md`) |
+| Screenshot 2, 1280 × 800 | `store/screenshot-2-google-search.png` |
 | Small promo tile, 440 × 280 | `store/promo-small-440x280.png` |
 
 **Homepage URL:** `https://github.com/turquoise-turtle/ai-block`
@@ -108,11 +108,12 @@ Host access is limited to Google Search: www.google.com and the same host on Goo
 
 ## Test instructions tab
 
+The field takes 500 characters; this is 488.
+
 ```text
-No account or sign-in is needed. With no managed policy the extension runs with everything on.
-1. Open https://chatgpt.com or https://claude.ai. Chrome shows its "blocked by an extension" page.
-2. Open https://www.google.com/search?udm=50&q=test. You land on the ordinary results for "test". Open https://www.google.com/ai. You land on the Google home page.
-3. Signed out, search Google for "how do volcanoes form". There is no AI Mode tab, no AI Overview and no People also ask box; the ordinary results are unchanged.
-4. Open https://www.bing.com/copilotsearch?q=test. It is blocked, while https://www.bing.com/search?q=test works.
-The extension has no popup or options page by design: it is force-installed by school administrators and configured through managed policy (see managed_schema.json).
+No sign-in needed. With no policy, everything is on. No popup or options page by design: settings come from managed policy only.
+1. Open chatgpt.com or claude.ai: Chrome shows its "blocked" page.
+2. Open google.com/search?udm=50&q=test: ordinary results for "test". Open google.com/ai: the Google home page.
+3. Signed out, search Google for "how do volcanoes form": no AI Mode tab, AI Overview or People also ask.
+4. bing.com/copilotsearch?q=test is blocked; bing.com/search?q=test works.
 ```
