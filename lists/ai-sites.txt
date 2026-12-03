@@ -1,0 +1,111 @@
+# AI sites blocked by default. tools/build.mjs compiles this into rules/sites.json.
+#
+# One entry per line:
+#   example.com        the whole site, including every subdomain
+#   example.com/path   only addresses on that site that start with /path
+#
+# Keep to sites whose main purpose is generative AI. A site that students also
+# need for other things gets a /path entry, or is left for the web filter.
+# After editing, run: node tools/build.mjs
+
+# --- General chat assistants ---
+chatgpt.com
+chat.openai.com
+platform.openai.com
+chat.com
+sora.com
+claude.ai
+console.anthropic.com
+platform.claude.com
+gemini.google.com
+aistudio.google.com
+notebooklm.google.com
+labs.google
+copilot.microsoft.com
+copilot.cloud.microsoft
+m365.cloud.microsoft/chat
+microsoft365.com/chat
+office.com/chat
+perplexity.ai
+poe.com
+grok.com
+x.com/i/grok
+meta.ai
+deepseek.com
+chat.mistral.ai
+pi.ai
+you.com
+phind.com
+duck.ai
+huggingface.co/chat
+lmarena.ai
+openrouter.ai
+t3.chat
+venice.ai
+blackbox.ai
+deepai.org
+genspark.ai
+manus.im
+monica.im
+kimi.com
+kimi.ai
+kimi.moonshot.cn
+qwen.ai
+doubao.com
+yuanbao.tencent.com
+chatglm.cn
+chat.z.ai
+tongyi.com
+yiyan.baidu.com
+
+# --- Companion and character chat ---
+character.ai
+c.ai
+replika.com
+janitorai.com
+crushon.ai
+spicychat.ai
+talkie-ai.com
+candy.ai
+
+# --- Homework solvers and AI writing ---
+quillbot.com
+gauthmath.com
+question.ai
+studyx.ai
+jasper.ai
+copy.ai
+writesonic.com
+rytr.me
+wordtune.com
+jenni.ai
+smodin.io
+caktus.ai
+
+# --- Image, video, voice and music generators ---
+midjourney.com
+leonardo.ai
+ideogram.ai
+suno.com
+udio.com
+runwayml.com
+pika.art
+elevenlabs.io
+heygen.com
+synthesia.io
+civitai.com
+
+# --- AI coding and app builders ---
+cursor.com
+v0.dev
+v0.app
+lovable.dev
+bolt.new
+github.com/copilot
+
+# --- AI modes of other search engines ---
+# Checked 3 December 2026: bing.com/copilotsearch is Bing's "AI Mode" tab and
+# search.brave.com/ask is "Ask Brave". DuckDuckGo's chat lives on duck.ai, above.
+bing.com/copilotsearch
+bing.com/chat
+search.brave.com/ask

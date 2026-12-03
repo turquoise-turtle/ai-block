@@ -1,0 +1,14 @@
+{
+  "name": "ai-block-test",
+  "private": true,
+  "type": "module",
+  "description": "Live-site checks for the AI Block extension. Not part of the extension.",
+  "scripts": {
+    "test": "node run.mjs",
+    "assets": "node store-assets.mjs"
+  },
+  "dependencies": {
+    "@puppeteer/browsers": "3.2.6",
+    "puppeteer": "25.16.0"
+  }
+}

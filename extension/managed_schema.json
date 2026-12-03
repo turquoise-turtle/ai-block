@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "block_ai_sites": {
+      "title": "Block AI sites",
+      "description": "Block the built-in list of AI chatbots, homework solvers, writing tools and media generators, including the AI pages of Bing and Brave Search. Defaults to true.",
+      "type": "boolean"
+    },
+    "block_google_ai_mode": {
+      "title": "Block Google AI Mode",
+      "description": "Block AI Mode in Google Search: its address, its answers and the buttons that lead to it. Defaults to true.",
+      "type": "boolean"
+    },
+    "hide_google_ai_overviews": {
+      "title": "Hide Google AI Overviews",
+      "description": "Hide the AI Overview box above Google search results, and the People also ask questions that are answered by an AI Overview. Defaults to true.",
+      "type": "boolean"
+    },
+    "blocked_domains": {
+      "title": "Extra sites to block",
+      "description": "Domains to block in addition to the built-in list, for example \"newchatbot.example\". Each entry covers the domain and its subdomains.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "allowed_domains": {
+      "title": "Sites to leave alone",
+      "description": "Domains that are never blocked, even if they are on the built-in list or in blocked_domains, for example \"notebooklm.google.com\". Each entry covers the domain and its subdomains. Google Search domains are ignored here; use block_google_ai_mode.",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

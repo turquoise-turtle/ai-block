@@ -1,0 +1,21 @@
+{
+  "block_ai_sites": {
+    "Value": true
+  },
+  "block_google_ai_mode": {
+    "Value": true
+  },
+  "hide_google_ai_overviews": {
+    "Value": true
+  },
+  "blocked_domains": {
+    "Value": [
+      "newchatbot.example"
+    ]
+  },
+  "allowed_domains": {
+    "Value": [
+      "notebooklm.google.com"
+    ]
+  }
+}

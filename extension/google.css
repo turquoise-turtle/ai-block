@@ -1,0 +1,46 @@
+/*
+ * Google Search. Every rule hangs off a class that google.js puts on <html>,
+ * so a policy change applies without a reload.
+ *
+ * Hiding is the courtesy layer: it stops students clicking into something
+ * that will not work. The block itself is rules/google.json.
+ */
+
+/* AI Mode entry points, matched by where they lead (udm=50) because their
+   labels change with the interface language. The first selector takes the
+   whole tab so no gap is left in the tab bar. */
+html.aib-mode [role="listitem"]:has(a[href*="udm=50"]),
+html.aib-mode a[href*="udm=50"],
+/* The "AI Mode" button inside the search box, on the home page and on
+   results. It is a script-driven button with no address to match, so this
+   relies on Google's own name for it (seen 3 December 2026). */
+html.aib-mode button[jsname="B6rgad"],
+/* The follow-up box under an AI Overview, which opens AI Mode in place.
+   English label only; in other languages it stays visible but inert. */
+html.aib-mode textarea[aria-label="Ask anything"] {
+  display: none !important;
+}
+
+/* AI Overview. The :not(:has()) guard keeps a selector from ever taking the
+   results column with it if Google moves these hooks onto a wider wrapper. */
+html.aib-overviews [data-attnms]:not(:has(#rso, #search, #center_col)),
+html.aib-overviews [data-subtree="aimc"]:not(:has(#rso, #search, #center_col)) {
+  display: none !important;
+}
+
+/* People also ask. Opening a question there now fetches an AI Overview as
+   its answer, and hiding only the answer leaves its heading, disclaimer and
+   "Show more" button behind, so the question goes instead. Google marks
+   these questions with data-evn before they are opened (the hook ByeAI
+   uses). It was on all 12 questions checked on 3 December 2026, in English
+   and German, and every one opened an AI Overview; no ordinary question
+   turned up to confirm that those lack it. */
+html.aib-overviews [jsname="yEVEwb"]:has([jsname="YrZdPb"][data-evn]):not(:has(#rso, #search, #center_col)),
+/* If data-evn goes away, the question is still removed once its answer
+   arrives and turns out to be an AI Overview. */
+html.aib-overviews [jsname="yEVEwb"]:has([data-subtree="aimc"], [data-attrid="SrpGenSumSummary"]):not(:has(#rso, #search, #center_col)),
+html.aib-overviews .related-question-pair:has([data-subtree="aimc"], [data-attrid="SrpGenSumSummary"]),
+/* The whole box, heading included, when no ordinary question is left in it. */
+html.aib-overviews [jsname="bq0EGf"]:has([jsname="YrZdPb"][data-evn]):not(:has([jsname="YrZdPb"]:not([data-evn]), #rso, #search, #center_col)) {
+  display: none !important;
+}
